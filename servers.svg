@@ -1,0 +1,74 @@
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  #scene:target .rack {animation:lift 5s ease-in-out infinite}
+  #scene:target .badge {animation:drift 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  #scene:target .shield {animation-delay:-1.8s}
+  #scene:target .network {animation-delay:-3.6s}
+  #scene:target .signal {animation:flow 4s linear infinite;opacity:.9}
+  @keyframes lift {50% {transform:translateY(-8px)}}
+  @keyframes drift {
+    0%,100% {transform:translateY(3px) rotate(-2deg)}
+    50% {transform:translateY(-9px) rotate(2deg)}
+  }
+  @keyframes flow {to {stroke-dashoffset:-320}}
+}
+</style>
+<defs>
+<linearGradient id="top" x2=".85" y2="1"><stop stop-color="#485775"/><stop offset="1" stop-color="#182136"/></linearGradient>
+<linearGradient id="front" x2=".9" y2=".5"><stop stop-color="#303d55"/><stop offset="1" stop-color="#172135"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ff7248" stop-opacity=".22"/><stop offset="1" stop-color="#ff7248" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+<path id="lid" d="M-132 6Q-143 0-132-6L-10-70Q0-75 10-70L132-6Q143 0 132 6L10 70Q0 75-10 70Z"/>
+<g id="led" fill="#ff895e"><circle r="4"/><circle cx="15" r="4"/><circle cx="30" r="4"/></g>
+<g id="unit">
+<path d="M-137 0V44Q-137 50-130 54L-10 117Q0 122 10 117L130 54Q137 50 137 44V0" fill="#10182a" stroke="#44506a"/>
+<path d="M-137 0V44Q-137 50-130 54L-10 117Q-5 120 0 120V70" fill="url(#front)"/>
+<use href="#lid" fill="url(#top)" stroke="#687894"/>
+<g transform="translate(-117 34) skewY(28)">
+<use href="#led" filter="url(#blur)"/><use href="#led"/>
+<path stroke="#080f1d" stroke-width="5" d="M59-7V7M68-7V7M77-7V7M86-7V7M95-7V7"/>
+</g>
+<g transform="translate(21 87) skewY(-28)" stroke-width="4">
+<path stroke="#37445d" d="M0 0H57M0 9H57"/>
+<path stroke="#ff805f" d="M78 5h18"/>
+</g>
+</g>
+<g id="edge" stroke="#ff754b" stroke-width="3"><use href="#lid" filter="url(#blur)"/><use href="#lid"/></g>
+<g id="tile"><rect x="-42" y="-42" width="84" height="84" rx="18" fill="#0a1020" stroke="#46536b"/><rect x="-42" y="-48" width="84" height="84" rx="18" fill="url(#front)" stroke="#58647b"/></g>
+<g id="node"><circle r="9" fill="#ff754b" filter="url(#blur)"/><circle r="5" fill="#ff906a" stroke="#ffd1ad"/></g>
+</defs>
+<circle cx="280" cy="264" r="235" fill="url(#halo)"/>
+<g stroke="#65708b" stroke-width="1.4">
+<path d="M280 457 29 325V203L280 72 531 203V325Z" stroke-dasharray="4 8" opacity=".6"/>
+<path id="wires" d="M80 134V227L199 290M470 107V221L370 275M472 364H404L325 321M42 291L271 411 372 358M105 401 201 350M280 384V451M399 310 526 243" stroke="#ed7959"/>
+<use class="signal" href="#wires" stroke-dasharray="12 148" stroke-width="3" opacity="0"/>
+<path d="M14 265 91 305H123L266 380M153 442 217 408V360M365 342V407L408 430M91 333 50 355M303 390V425M451 307 541 260"/>
+</g>
+<use href="#node" x="42" y="291"/><use href="#node" x="105" y="401"/><use href="#node" x="280" y="451"/><use href="#node" x="526" y="243"/><use href="#node" x="80" y="227"/><use href="#node" x="470" y="221"/>
+<g transform="translate(280 291)">
+<use href="#lid" transform="translate(0 59) scale(1.25)" stroke="#505d78" fill="#121a2b"/>
+<use href="#lid" transform="translate(0 52) scale(1.25)" stroke="#64728c" fill="url(#top)"/>
+<use href="#edge" y="54"/>
+<use href="#unit"/>
+<g class="rack">
+<use href="#edge" y="-5"/>
+<use href="#unit" y="-62"/>
+<g class="rack">
+<use href="#edge" y="-67"/>
+<use href="#unit" y="-124"/>
+<use href="#lid" transform="translate(0 -124) scale(.84)" stroke="#71809a" opacity=".55"/>
+<g transform="translate(0 -124) scale(1 .53) rotate(45)" stroke="#ff906c" stroke-width="9"><path d="m-32-21 23 21-23 21M4 21h31"/></g>
+</g>
+</g></g>
+<g stroke="#ff8968" stroke-width="3.5">
+<g class="badge terminal"><g stroke="none" stroke-width="1"><use href="#tile" x="80" y="134"/></g>
+<path d="m61 115 14 13-14 13m20 0h17"/>
+</g>
+<g class="badge shield"><g stroke="none" stroke-width="1"><use href="#tile" x="470" y="107"/></g>
+<path d="M470 77Q480 84 489 85V101Q488 116 470 125Q452 116 451 101V85Q460 84 470 77ZM462 101l6 6 11-12"/>
+</g>
+<g class="badge network"><g stroke="none" stroke-width="1"><use href="#tile" x="472" y="364"/></g>
+<path d="M472 351v8m-17 9v-9h34v9"/>
+<rect x="465" y="337" width="14" height="13" rx="2"/><rect x="448" y="368" width="14" height="13" rx="2"/><rect x="482" y="368" width="14" height="13" rx="2"/>
+</g></g></svg>

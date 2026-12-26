@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Abdiwahab Yousuf Mursal</title>
+  <defs>
+    <linearGradient id="coral" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#ffb185"/>
+      <stop offset=".6" stop-color="#ff805f"/>
+      <stop offset="1" stop-color="#f95736"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#coral)" d="M2 56 27 8Q29 5 32 5T37 8L62 56H49L32 22 15 56Z"/>
+  <path fill="#dc4329" d="M32 22 37.8 9.5 41.5 16.6 36 30Z"/>
+  <path fill="none" stroke="#ff805f" stroke-width="5.4" stroke-linejoin="round" d="m24 41 7 7-7 7m9-1h11"/>
+</svg>
