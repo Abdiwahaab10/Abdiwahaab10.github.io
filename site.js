@@ -1,5 +1,7 @@
 const somali = new URLSearchParams(location.search).get('lang')==='so';
 const dictionary = {
+  'CCNA Networking Internship':'Tababarka shaqo ee shabakadaha CCNA',
+  'I used Cisco Packet Tracer to build and troubleshoot switched networks. The first two reports include topology diagrams, switch commands and ping results.':'Waxaan Cisco Packet Tracer ku dhisay shabakado, kuna xalliyay ciladaha switch-yada. Labada warbixin waxay ka kooban yihiin jaantusyo, amarro iyo natiijooyinka ping-ga.',
   'CCNA coursework':'Koorsada CCNA','System Administration':'Maamulka nidaamyada','IT Support':'Taageerada IT-ga',
   'Home':'Bilow','About':'Aniga','Skills':'Xirfado','Projects':'Mashaariic','Contact':'Xiriir',
   'Skip to content':'U gudub nuxurka','Open to opportunities':'Waxaan diyaar u ahay fursado shaqo',

@@ -166,7 +166,23 @@ const guides = sampleLabs.map(lab => {
   const [title,description,...steps] = lab[somali ? 'so' : 'en'];
   return {title,description,steps,category:lab.category,tools:lab.tools,plan:true};
 });
-const projects = [...portfolioProjects,...guides,...builtIn,...plans];
+const internshipLabs = [
+  {
+    title: somali ? 'VLAN-yada iyo dekedaha access-ka' : 'VLANs and access ports',
+    description: somali
+      ? 'Waxaan kala saaray saddex waaxood, saxay dekedaha loo qoondeeyay, kuna xaqiijiyay VLAN kasta jadwalka MAC.'
+      : 'I separated Staff, Finance and Guest traffic on one switch, corrected port assignments and verified all three mappings in the MAC table.',
+    image: 'vlan.jpg', docs: 'vlan.pdf'
+  },
+  {
+    title: somali ? 'Trunk-ka 802.1Q iyo VLAN 99' : '802.1Q trunking and native VLANs',
+    description: somali
+      ? 'Waxaan saxay kala duwanaanshaha native VLAN ee laba switch. Markii aan VLAN 30 dib u oggolaaday, lumista xirmooyinku waxay ka dhacday 100% ilaa 0%.'
+      : 'I corrected a native VLAN mismatch between two switches. Restoring VLAN 30 to the trunk allowed list reduced packet loss from 100% to 0%.',
+    image: 'trunk.jpg', docs: 'trunk.pdf'
+  }
+].map(lab => ({...lab, category:'Networking', tools:'TechBiz Academy · CCNA Networking Internship · Cisco Packet Tracer · Catalyst 2960'}));
+const projects = [...internshipLabs,...portfolioProjects,...guides,...builtIn,...plans];
 
 function showGuide(project, content) {
   const labels = somali
@@ -218,7 +234,11 @@ function openProject(project) {
     if(project.docs){
       const docs=document.createElement('a');
       docs.href=project.docs;
-      docs.textContent=tr('Documentation ↗');
+      docs.textContent=internshipLabs.includes(project)
+        ? (somali ? 'Akhri warbixinta (PDF) ↗' : 'Read lab report (PDF) ↗')
+        : tr('Documentation ↗');
+      docs.target='_blank';
+      docs.rel='noopener';
       content.append(docs);
     }
     if (/^https?:\/\//i.test(project.url)) {
