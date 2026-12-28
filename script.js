@@ -185,6 +185,15 @@ const guides = sampleLabs.map(lab => {
 });
 const internshipLabs = [
   {
+    title: somali ? 'Spanning Tree iyo EtherChannel' : 'Spanning Tree and EtherChannel',
+    description: somali
+      ? 'Waxaan LACP ku mideeyay laba xiriir oo u dhexeeya laba switch. Tijaabadii ugu dambaysay, dhammaan 8-dii ping ee labada jiho way guulaysteen.'
+      : 'I bundled two links between Cisco switches using LACP. In the final VLAN 10 test, all four pings in each direction received replies.',
+    details: somali
+      ? 'Marka hore waxaan beddelay mudnaanta switch-yada si aan u doorto root bridge. Waxaan hubiyay in Rapid PVST+ uu xannibay waddada dheeraadka ah ka hor inta aanan labada xiriir isku darin.'
+      : 'I set the bridge priorities to control which switch became the root. Before bundling the links, I verified that Rapid PVST+ blocked the alternate path to prevent a loop.'
+  },
+  {
     title: somali ? 'VLAN-yada iyo dekedaha access-ka' : 'VLANs and access ports',
     description: somali
       ? 'Waxaan kala saaray saddex waaxood, saxay dekedaha loo qoondeeyay, kuna xaqiijiyay VLAN kasta jadwalka MAC.'
@@ -245,6 +254,11 @@ function openProject(project) {
       const tech=document.createElement('b');
       tech.textContent=project.tools;
       content.prepend(tech);
+    }
+    if (project.details) {
+      const details = document.createElement('p');
+      details.textContent = project.details;
+      content.append(details);
     }
     if(project.steps) showGuide(project,content);
     if (project.image) content.prepend(makeImage(project));

@@ -1,5 +1,6 @@
 const somali = new URLSearchParams(location.search).get('lang')==='so';
 const dictionary = {
+  'I verified that Rapid PVST+ blocked a redundant path, then used LACP to combine both links into one EtherChannel.':'Waxaan xaqiijiyay in Rapid PVST+ uu xannibay waddada dheeraadka ah. Kadib waxaan LACP ku mideeyay labada xiriir si ay u noqdaan hal EtherChannel.',
   'Experience':'Waayo-aragnimo','03 / Fieldwork':'03 / Shaqo','December 2026':'Diseembar 2026',
   'View all projects →':'Eeg dhammaan mashaariicda →',
   'I separated staff, finance and guest traffic on three VLANs in Cisco Packet Tracer and verified each port assignment.':'Waxaan Cisco Packet Tracer ku kala saaray shabakadaha shaqaalaha, maaliyadda iyo martida. Waxaan hubiyay in deked kasta ay ku jirto VLAN-kii loogu talagalay.',
