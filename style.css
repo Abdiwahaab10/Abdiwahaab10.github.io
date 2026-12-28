@@ -270,7 +270,7 @@ html[lang=so] h1 strong{font-size:clamp(48px,5.8vw,80px)}
 .bar{gap:10px}
 nav{gap:14px;font-size:14px}
 }
-@media(max-width:880px){
+@media(max-width:1050px){
 #menu{display:grid}
 nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:24px;background:var(--bg);border-bottom:1px solid var(--line);gap:28px;max-height:calc(100dvh - 81px);overflow:auto}
 nav.open{display:flex;flex-direction:column}
@@ -337,3 +337,16 @@ html[lang=so] h1 strong{font-size:13vw}
 .outline strong{display:block;color:var(--text)}
 #content>b{display:block;line-height:1.6;margin:16px 0}
 #timeline article h3:last-child{margin-bottom:0}
+.work{padding:clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel) 60%)}
+.employer,.reports{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.employer{justify-content:space-between;color:var(--accent)}
+.employer time{font-size:.88rem;color:var(--muted)}
+.work h3{font-size:clamp(22px,3vw,32px);letter-spacing:-.035em;margin:20px 0}
+.work p{font-size:1rem;line-height:1.65;margin:12px 0}
+.reports{margin:22px 0;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.reports a{padding:10px 15px;border:1px solid var(--line);border-radius:30px;background:var(--bg);font-size:.9rem}
+.reports a:hover{border-color:var(--accent)}
+.all-work{color:var(--accent);font-weight:bold}
+.all-work:hover{text-decoration:underline}
+#projects h1{margin:12px 0 32px}
+@media(max-width:1050px){#experience .split{grid-template-columns:100%;gap:20px}}

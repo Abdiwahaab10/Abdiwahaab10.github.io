@@ -1,5 +1,9 @@
 const somali = new URLSearchParams(location.search).get('lang')==='so';
 const dictionary = {
+  'Experience':'Waayo-aragnimo','03 / Fieldwork':'03 / Shaqo','December 2026':'Diseembar 2026',
+  'View all projects →':'Eeg dhammaan mashaariicda →',
+  'I separated staff, finance and guest traffic on three VLANs in Cisco Packet Tracer and verified each port assignment.':'Waxaan Cisco Packet Tracer ku kala saaray shabakadaha shaqaalaha, maaliyadda iyo martida. Waxaan hubiyay in deked kasta ay ku jirto VLAN-kii loogu talagalay.',
+  'I fixed a trunk configuration between two switches. Restoring VLAN 30 reduced packet loss from 100% to 0% in the lab.':'Waxaan saxay isku xirka laba switch. Markii aan dib u oggolaaday VLAN 30, lumista xirmooyinku waxay ka dhacday 100% ilaa 0% tijaabada dhexdeeda.',
   'CCNA Networking Internship':'Tababarka shaqo ee shabakadaha CCNA',
   'I used Cisco Packet Tracer to build and troubleshoot switched networks. The first two reports include topology diagrams, switch commands and ping results.':'Waxaan Cisco Packet Tracer ku dhisay shabakado, kuna xalliyay ciladaha switch-yada. Labada warbixin waxay ka kooban yihiin jaantusyo, amarro iyo natiijooyinka ping-ga.',
   'CCNA coursework':'Koorsada CCNA','System Administration':'Maamulka nidaamyada','IT Support':'Taageerada IT-ga',
@@ -44,8 +48,9 @@ const dictionary = {
 const tr = text=>somali ? dictionary[text] || text : text;
 const langButton=document.querySelector('#lang');
 if(somali){
+  for(const a of document.querySelectorAll('a[href^="index.html"],a[href^="projects.html"]')) a.search='?lang=so';
   document.documentElement.lang='so';
-  document.title='Abdiwahab Yousuf Mursal | Cilmiga Kombiyuutarka';
+  document.title=document.querySelector('#projects')?'Mashaariic | Abdiwahab Yousuf Mursal':'Abdiwahab Yousuf Mursal | Cilmiga Kombiyuutarka';
   langButton.textContent='EN';
   langButton.setAttribute('aria-label','English');
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -73,7 +78,7 @@ function typeArea(){
     {duration:950,easing:'steps('+title.length+')'});
   setTimeout(typeArea,3800);
 }
-typeArea();
+if(role) typeArea();
 
 const plans=[
   ['Active Directory & Group Policy','Windows Administration','Windows Server · AD DS','Plan an isolated domain with test users and verify that a group policy applies to the intended accounts.','Dhis domain tijaabo ah oo hubi in Group Policy ay gaarto akoonnada loogu talagalay.'],
@@ -84,10 +89,11 @@ const plans=[
   ['VMware Home Lab','Virtualization','VMware · Ubuntu','Create a virtual machine, record a snapshot and verify that a test file can be restored.','Dhis kombiyuutar dalwad ah oo tijaabi soo celinta fayl kaydsan.']
 ].map(([title,category,tools,en,so])=>({title,category,tools,description:somali?so:en,plan:true}));
 
-async function loadPortfolio(){
+async function loadPortfolio(showProjects){
   if(!window.publicPortfolio && location.protocol==='file:') return;
   try {
     const {items,profile}=window.publicPortfolio || await fetch('/api/site').then(response=>response.json());
+    if(showProjects) return showProjects(items.filter(item=>item.kind==='project'));
     for(const name of ['linkedin','github']) {
       const link=document.getElementById(name);
       link.hidden=!profile[name];
@@ -112,8 +118,6 @@ async function loadPortfolio(){
       }
       select('#timeline').append(article);
     }
-    projects.unshift(...items.filter(item=>item.kind==='project'));
-    renderCards(select('#filters [aria-pressed=true]').dataset.filter);
   } catch { console.warn('Portfolio database unavailable.'); }
 }
 const contactForm=document.querySelector('#contactForm');

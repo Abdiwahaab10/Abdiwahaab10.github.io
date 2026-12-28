@@ -33,10 +33,17 @@ document.addEventListener('keydown', event => {
   }
 });
 
+const gallery = document.querySelector('#projects');
+function legacyProjects(){
+  if (!gallery && location.hash === '#projects') location.replace('projects.html'+location.search);
+}
+legacyProjects();
+window.addEventListener('hashchange',legacyProjects);
 function highlightSection() {
+  if (gallery) return;
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const active = bottom ? links.at(-1) : links.findLast(link =>
-    document.querySelector(link.hash).getBoundingClientRect().top <= 110
+    link.hash && document.querySelector(link.hash)?.getBoundingClientRect().top <= 110
   );
   for (const link of links) {
     if (link === active) link.setAttribute('aria-current', 'location');
@@ -48,6 +55,50 @@ window.addEventListener('resize', highlightSection);
 highlightSection();
 
 const select = selector => document.querySelector(selector);
+select('#year').textContent = new Date().getFullYear();
+let feedbackTimer;
+if (select('#copy')) select('#copy').onclick = async () => {
+  clearTimeout(feedbackTimer);
+  const address = select('.email').textContent.trim();
+  try {
+    await navigator.clipboard.writeText(address);
+    select('#feedback').textContent = tr('Email address copied.');
+    feedbackTimer = setTimeout(() => select('#feedback').textContent = '', 3000);
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(select('.email'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    select('#feedback').textContent = 'Email selected. Use your device’s Copy command.';
+  }
+};
+
+document.querySelector('header').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) toggleMenu(false);
+});
+
+const topLink = select('.top');
+function progress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  topLink.classList.toggle('visible', scrollY > 240);
+  topLink.style.setProperty('--read', Math.min(100, 100 * scrollY / (max || 1)));
+}
+window.addEventListener('scroll', progress, {passive:true});
+new ResizeObserver(progress).observe(document.body);
+window.addEventListener('resize', progress);
+progress();
+
+if (gallery) initGallery();
+else loadPortfolio();
+
+function makeImage(project) {
+  const image = new Image();
+  image.alt = project.title;
+  image.src = project.image;
+  return image;
+}
+function initGallery(){
 const prefix = select('#prefix');
 function calculateSubnet() {
   const count = 2 ** (prefix.value - 24);
@@ -110,40 +161,6 @@ function displayReport() {
 }
 select('#account').onchange = displayReport;
 displayReport();
-
-select('#year').textContent = new Date().getFullYear();
-let feedbackTimer;
-select('#copy').onclick = async () => {
-  clearTimeout(feedbackTimer);
-  const address = select('.email').textContent.trim();
-  try {
-    await navigator.clipboard.writeText(address);
-    select('#feedback').textContent = tr('Email address copied.');
-    feedbackTimer = setTimeout(() => select('#feedback').textContent = '', 3000);
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(select('.email'));
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    select('#feedback').textContent = 'Email selected. Use your device’s Copy command.';
-  }
-};
-
-document.querySelector('header').addEventListener('focusout', event => {
-  if (!event.currentTarget.contains(event.relatedTarget)) toggleMenu(false);
-});
-
-const topLink = select('.top');
-function progress() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  topLink.classList.toggle('visible', scrollY > 240);
-  topLink.style.setProperty('--read', Math.min(100, 100 * scrollY / (max || 1)));
-}
-window.addEventListener('scroll', progress, {passive:true});
-new ResizeObserver(progress).observe(document.body);
-window.addEventListener('resize', progress);
-progress();
 
 const categories = ['Windows Administration','Linux Administration','Networking','Cybersecurity','Other','Cloud','Virtualization','IT Support','System Administration'];
 const symbols = [
@@ -253,12 +270,6 @@ function openProject(project) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-function makeImage(project) {
-  const image = new Image();
-  image.alt = project.title;
-  image.src = project.image;
-  return image;
-}
 function renderCards(filter) {
   const cards = select('#cards');
   cards.replaceChildren();
@@ -290,7 +301,10 @@ for (const name of ['All',...categories.slice(-2),...categories.slice(0,-2)]) {
   select('#filters').append(button);
 }
 renderCards('All');
-loadPortfolio();
+loadPortfolio(items=>{
+  projects.unshift(...items);
+  renderCards(select('#filters [aria-pressed=true]').dataset.filter);
+});
 function estimate() {
   const fields = [...document.querySelectorAll('#storage input')];
   select('#capacity').textContent = fields.every(field => field.value && field.validity.valid)
@@ -314,11 +328,13 @@ function convertAddress() {
 select('#ip').oninput = convertAddress;
 convertAddress();
 
+}
+
 // Tilt the hero artwork without capturing touch gestures.
 const artwork = select('.hero img');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function tiltHero(event) {
-  if (reducedMotion.matches) return;
+  if (!artwork || reducedMotion.matches) return;
   const bounds = artwork.getBoundingClientRect();
   if (bounds.bottom < 0 || bounds.top > innerHeight) return;
   const pointer = event.type === 'pointermove' && event.pointerType !== 'touch';
